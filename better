@@ -1,0 +1,24 @@
+#!/bin/bash
+
+read -rp "Enter folder path to back up (leave blank for current): " DIR
+DIR=${DIR:-.}
+BACKUP_NAME="backup_$(date +%Y%m%d_%H%M%S).zip"
+
+if [ -d "$DIR" ]; then
+  TXT_COUNT=$(find "$DIR" -type f -name "*.txt" | wc -l)
+  if [ "$TXT_COUNT" -eq 0 ]; then
+    echo "No .txt files found to back up."
+    exit 0
+  fi
+
+  echo "$TXT_COUNT .txt files found in $DIR."
+  read -rp "Create zip archive $BACKUP_NAME? (y/n): " CONFIRM
+  if [[ "$CONFIRM" =~ ^[Yy]$ ]]; then
+    zip -r "$BACKUP_NAME" "$DIR" -i "*.txt" >/dev/null
+    echo "✅ Backup created: $BACKUP_NAME"
+  else
+    echo "❎ Backup cancelled."
+  fi
+else
+  echo "❌ Directory not found: $DIR"
+fi
