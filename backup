@@ -1,0 +1,12 @@
+#!/bin/bash
+
+DIR="${1:-.}"
+BACKUP_NAME="backup_$(date +%Y%m%d_%H%M%S).zip"
+
+if [ -d "$DIR" ]; then
+  echo "Creating backup of .txt files in $DIR ..."
+  zip -r "$BACKUP_NAME" "$DIR" -i "*.txt"
+  echo "Backup created: $BACKUP_NAME"
+else
+  echo "Directory not found: $DIR"
+fi
